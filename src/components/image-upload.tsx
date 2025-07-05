@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
+
 import { useCMSStore } from '@/store/cms-store'
 import { Upload, Image as ImageIcon, Settings } from 'lucide-react'
 

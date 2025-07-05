@@ -23,7 +23,7 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
     
     if (typeof firstItem === 'object' && firstItem !== null) {
       // Deep clone the first item and reset values
-      newItem = JSON.parse(JSON.stringify(firstItem, (k, v) => {
+      newItem = JSON.parse(JSON.stringify(firstItem, (_, v) => {
         if (typeof v === 'boolean') return false
         if (typeof v === 'number') return 0
         if (typeof v === 'string') return ''
@@ -40,13 +40,13 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
     const newValue = value.filter((_, i) => i !== index)
     onChange(newValue)
   }
-
+/* 
   const updateItem = (index: number, newValue: any) => {
     const updatedArray = [...value]
     updatedArray[index] = newValue
     onChange(updatedArray)
   }
-
+ */
   const formatLabel = (str: string) => {
     if (!str) return ''
     return str

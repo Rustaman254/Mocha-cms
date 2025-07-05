@@ -39,9 +39,9 @@ export interface CMSState {
   }
 }
 
-const getPropertyByPath = (obj: any, path: string): any => {
+/* const getPropertyByPath = (obj: any, path: string): any => {
   return path.split(/[.\[\]]+/).filter(Boolean).reduce((acc, key) => (acc && acc[key] !== 'undefined') ? acc[key] : undefined, obj)
-}
+} */
 
 const setPropertyByPath = (obj: any, path: string, value: any): void => {
   const keys = path.split(/[.\[\]]+/).filter(Boolean)
@@ -242,7 +242,7 @@ export const useCMSStore = create<CMSState>((set, get) => ({
     },
     
     saveToCloudinary: async (description?: string) => {
-      const { contentData, cloudinaryConfig, currentVersion, versions } = get()
+      const { contentData, cloudinaryConfig,  versions } = get()
       
       if (!cloudinaryConfig.cloudName || !cloudinaryConfig.apiKey || !cloudinaryConfig.apiSecret) {
         throw new Error('Cloudinary configuration is missing')

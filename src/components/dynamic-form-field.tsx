@@ -3,13 +3,12 @@ import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Switch } from '@/components/ui/switch'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+
 import { useActions } from '@/store/cms-store'
 import { ImageUpload } from './image-upload'
 import { ArrayField } from './array-field'
 import { ObjectField } from './object-field'
-import { Plus, Trash2 } from 'lucide-react'
+
 
 interface DynamicFormFieldProps {
   fieldKey: string

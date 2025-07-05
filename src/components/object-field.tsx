@@ -13,7 +13,7 @@ interface ObjectFieldProps {
 
 export const ObjectField: React.FC<ObjectFieldProps> = ({
   value,
-  onChange,
+  
   path,
   onShowToast
 }) => {
@@ -27,12 +27,12 @@ export const ObjectField: React.FC<ObjectFieldProps> = ({
       .replace(/^./, (char) => char.toUpperCase())
   }
 
-  const updateField = (fieldKey: string, newValue: any) => {
+ /*  const updateField = (fieldKey: string, newValue: any) => {
     onChange({
       ...value,
       [fieldKey]: newValue
     })
-  }
+  } */
 
   const getObjectTitle = () => {
     const pathParts = path.split('.')
