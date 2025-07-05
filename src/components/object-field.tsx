@@ -1,0 +1,85 @@
+import React, { useState } from 'react'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { DynamicFormField } from './dynamic-form-field'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+
+interface ObjectFieldProps {
+  value: Record<string, any>
+  onChange: (value: Record<string, any>) => void
+  path: string
+  onShowToast: (message: string, type?: 'success' | 'error') => void
+}
+
+export const ObjectField: React.FC<ObjectFieldProps> = ({
+  value,
+  onChange,
+  path,
+  onShowToast
+}) => {
+  const [isExpanded, setIsExpanded] = useState(true)
+
+  const formatLabel = (str: string) => {
+    if (!str) return ''
+    return str
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/[-_]/g, ' ')
+      .replace(/^./, (char) => char.toUpperCase())
+  }
+
+  const updateField = (fieldKey: string, newValue: any) => {
+    onChange({
+      ...value,
+      [fieldKey]: newValue
+    })
+  }
+
+  const getObjectTitle = () => {
+    const pathParts = path.split('.')
+    const fieldName = pathParts[pathParts.length - 1]
+    return formatLabel(fieldName)
+  }
+
+  return (
+    <Card className="border-cream-300 bg-cream-50">
+      <CardHeader className="pb-3">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-lg font-semibold text-brown-900 flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="h-auto p-0 hover:bg-transparent"
+            >
+              {isExpanded ? (
+                <ChevronDown className="h-5 w-5 text-brown-600" />
+              ) : (
+                <ChevronRight className="h-5 w-5 text-brown-600" />
+              )}
+            </Button>
+            {getObjectTitle()}
+          </CardTitle>
+          <span className="text-sm text-brown-600">
+            {Object.keys(value).length} {Object.keys(value).length === 1 ? 'field' : 'fields'}
+          </span>
+        </div>
+      </CardHeader>
+      
+      {isExpanded && (
+        <CardContent className="pt-0">
+          <div className="space-y-4">
+            {Object.entries(value).map(([key, val]) => (
+              <DynamicFormField
+                key={key}
+                fieldKey={key}
+                value={val}
+                path={`${path}.${key}`}
+                onShowToast={onShowToast}
+              />
+            ))}
+          </div>
+        </CardContent>
+      )}
+    </Card>
+  )
+} 
