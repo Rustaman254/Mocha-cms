@@ -179,12 +179,12 @@ export const CMSLayout: React.FC = () => {
       <aside className={`
         fixed lg:relative lg:translate-x-0 transition-transform duration-300 ease-in-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
-        w-80 bg-brown-800 text-cream-50 h-full z-50 lg:z-0 flex flex-col
+        w-72 sm:w-80 bg-brown-800 text-cream-50 h-full z-50 lg:z-0 flex flex-col
       `}>
         {/* Fixed Header */}
-        <div className="p-6 border-b border-coffee-700 flex-shrink-0">
+        <div className="p-4 sm:p-6 border-b border-coffee-700 flex-shrink-0">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-serif font-bold text-white">Content Manager</h1>
+            <h1 className="text-xl sm:text-2xl font-serif font-bold text-white">Content Manager</h1>
             <Button
               variant="ghost"
               size="icon"
@@ -195,7 +195,7 @@ export const CMSLayout: React.FC = () => {
             </Button>
           </div>
           <div className="mt-2 text-sm text-cream-200">
-            Version: {currentVersion}
+            <div className="truncate">Version: {currentVersion}</div>
             {isConfigured && (
               <div className="flex items-center gap-1 mt-1">
                 <Cloud className="h-3 w-3" />
@@ -219,23 +219,23 @@ export const CMSLayout: React.FC = () => {
       {/* Main Content */}
       <main className="flex-1 flex flex-col lg:ml-0">
         {/* Header */}
-        <header className="bg-white/80 backdrop-blur-sm border-b border-cream-200 p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+        <header className="bg-white/80 backdrop-blur-sm border-b border-cream-200 p-3 sm:p-4 shadow-sm">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setSidebarOpen(true)}
-                className="lg:hidden text-brown-800 hover:bg-cream-100"
+                className="lg:hidden text-brown-800 hover:bg-cream-100 flex-shrink-0"
               >
                 <Menu className="h-5 w-5" />
               </Button>
-              <h2 className="text-2xl font-serif font-bold text-brown-900">
+              <h2 className="text-lg sm:text-2xl font-serif font-bold text-brown-900 truncate">
                 {currentSection ? formatLabel(currentSection) : 'Welcome'}
               </h2>
             </div>
             
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
               <Button
                 variant="ghost"
                 size="icon"
@@ -243,7 +243,7 @@ export const CMSLayout: React.FC = () => {
                 className="text-brown-800 hover:bg-cream-100"
                 title="Version History"
               >
-                <History className="h-5 w-5" />
+                <History className="h-4 sm:h-5 w-4 sm:w-5" />
               </Button>
               <Button
                 variant="ghost"
@@ -252,36 +252,38 @@ export const CMSLayout: React.FC = () => {
                 className="text-brown-800 hover:bg-cream-100"
                 title="Cloudinary Settings"
               >
-                <Settings className="h-5 w-5" />
+                <Settings className="h-4 sm:h-5 w-4 sm:w-5" />
               </Button>
               <Button
                 variant="outline"
                 onClick={downloadJSON}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1 sm:gap-2"
                 title="Download JSON"
+                size="sm"
               >
-                <Download className="h-4 w-4" />
-                Download
+                <Download className="h-3 sm:h-4 w-3 sm:w-4" />
+                <span className="hidden sm:inline">Download</span>
               </Button>
               <Button
                 onClick={handleSaveToCloudinary}
                 disabled={isSaving || !isConfigured}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1 sm:gap-2"
                 title={!isConfigured ? 'Configure Cloudinary first' : 'Save to Cloudinary'}
+                size="sm"
               >
                 {isSaving ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-3 sm:h-4 w-3 sm:w-4 animate-spin" />
                 ) : (
-                  <Save className="h-4 w-4" />
+                  <Save className="h-3 sm:h-4 w-3 sm:w-4" />
                 )}
-                {isSaving ? 'Saving...' : 'Save'}
+                <span className="hidden sm:inline">{isSaving ? 'Saving...' : 'Save'}</span>
               </Button>
             </div>
           </div>
         </header>
 
         {/* Content Area */}
-        <div className="flex-1 overflow-y-auto p-6 min-h-0">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 min-h-0">
           {currentSection ? (
             <CMSContent 
               data={contentData[currentSection]}
@@ -329,12 +331,12 @@ export const CMSLayout: React.FC = () => {
 
       {/* Version History Modal */}
       {showVersionHistory && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
+          <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto m-2 sm:m-0">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-brown-900">
-                  <History className="h-5 w-5" />
+                <CardTitle className="flex items-center gap-2 text-brown-900 text-lg sm:text-xl">
+                  <History className="h-4 sm:h-5 w-4 sm:w-5" />
                   Version History
                 </CardTitle>
                 <Button
@@ -362,11 +364,11 @@ export const CMSLayout: React.FC = () => {
                   {getVersionHistory().map((version) => (
                     <div
                       key={version.id}
-                      className="border border-cream-200 rounded-lg p-4 hover:bg-cream-50 transition-colors"
+                      className="border border-cream-200 rounded-lg p-3 sm:p-4 hover:bg-cream-50 transition-colors"
                     >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className="font-semibold text-brown-900">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold text-brown-900 text-sm sm:text-base">
                             Version {version.version}
                             {version.version === currentVersion && (
                               <span className="ml-2 text-xs bg-coffee-100 text-coffee-800 px-2 py-1 rounded">
@@ -374,15 +376,15 @@ export const CMSLayout: React.FC = () => {
                               </span>
                             )}
                           </h3>
-                          <p className="text-sm text-brown-600 mt-1">
+                          <p className="text-sm text-brown-600 mt-1 line-clamp-2">
                             {version.description}
                           </p>
-                          <div className="flex items-center gap-4 mt-2 text-xs text-brown-400">
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 mt-2 text-xs text-brown-400">
                             <span>{new Date(version.timestamp).toLocaleString()}</span>
                             <span>{formatFileSize(version.size)}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-shrink-0">
                           <Button
                             variant="outline"
                             size="sm"
@@ -392,6 +394,7 @@ export const CMSLayout: React.FC = () => {
                               }
                             }}
                             disabled={!version.cloudinaryUrl}
+                            className="text-xs sm:text-sm"
                           >
                             View
                           </Button>
@@ -408,6 +411,7 @@ export const CMSLayout: React.FC = () => {
                                   showToast(error instanceof Error ? error.message : 'Failed to load version', 'error')
                                 }
                               }}
+                              className="text-xs sm:text-sm"
                             >
                               Load
                             </Button>

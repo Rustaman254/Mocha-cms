@@ -138,7 +138,7 @@ export const DynamicFormField: React.FC<DynamicFormFieldProps> = ({
 
   return (
     <div className="space-y-2">
-      <Label htmlFor={path} className="text-base font-semibold text-brown-900">
+      <Label htmlFor={path} className="text-sm sm:text-base font-semibold text-brown-900 break-words">
         {formatLabel(fieldKey)}
       </Label>
       {renderField()}

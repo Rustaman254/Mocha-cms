@@ -40,13 +40,7 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
     const newValue = value.filter((_, i) => i !== index)
     onChange(newValue)
   }
-/* 
-  const updateItem = (index: number, newValue: any) => {
-    const updatedArray = [...value]
-    updatedArray[index] = newValue
-    onChange(updatedArray)
-  }
- */
+
   const formatLabel = (str: string) => {
     if (!str) return ''
     return str
@@ -63,43 +57,44 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-brown-900">
+    <div className="space-y-3 sm:space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h3 className="text-base sm:text-lg font-semibold text-brown-900">
           {formatLabel(path.split('.').pop() || '')} ({value.length})
         </h3>
         <Button
           onClick={addItem}
           size="sm"
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 self-start sm:self-auto"
         >
-          <Plus className="h-4 w-4" />
-          Add Item
+          <Plus className="h-3 sm:h-4 w-3 sm:w-4" />
+          <span className="text-xs sm:text-sm">Add Item</span>
         </Button>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         {value.map((item, index) => (
           <Card key={index} className="relative">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between">
+            <CardHeader className="pb-3 p-3 sm:p-6 sm:pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <CardTitle className="text-sm font-medium text-brown-700 flex items-center gap-2">
-                  <GripVertical className="h-4 w-4 text-brown-400" />
-                  {getItemLabel(index)}
+                  <GripVertical className="h-3 sm:h-4 w-3 sm:w-4 text-brown-400 flex-shrink-0" />
+                  <span className="truncate">{getItemLabel(index)}</span>
                 </CardTitle>
                 <Button
                   variant="destructive"
                   size="sm"
                   onClick={() => removeItem(index)}
-                  className="h-8 w-8 p-0"
+                  className="h-7 w-7 sm:h-8 sm:w-8 p-0 self-start sm:self-auto"
+                  title="Remove item"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Trash2 className="h-3 sm:h-4 w-3 sm:w-4" />
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="pt-0">
+            <CardContent className="pt-0 p-3 sm:p-6 sm:pt-0">
               {typeof item === 'object' && item !== null ? (
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   {Object.entries(item).map(([key, val]) => (
                     <DynamicFormField
                       key={key}
@@ -125,16 +120,17 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
 
       {value.length === 0 && (
         <Card className="border-dashed border-2 border-cream-300">
-          <CardContent className="py-8">
+          <CardContent className="py-6 sm:py-8 px-3 sm:px-6">
             <div className="text-center text-brown-500">
               <p className="text-sm">No items yet</p>
               <Button
                 onClick={addItem}
                 variant="ghost"
                 className="mt-2"
+                size="sm"
               >
-                <Plus className="h-4 w-4 mr-2" />
-                Add first item
+                <Plus className="h-3 sm:h-4 w-3 sm:w-4 mr-2" />
+                <span className="text-xs sm:text-sm">Add first item</span>
               </Button>
             </div>
           </CardContent>

@@ -39,13 +39,13 @@ export const CMSContent: React.FC<CMSContentProps> = ({
   }
 
   return (
-    <Card className="w-full max-w-6xl mx-auto">
-      <CardHeader>
-        <CardTitle className="text-brown-900">
+    <Card className="w-full max-w-none lg:max-w-6xl mx-auto">
+      <CardHeader className="p-4 sm:p-6">
+        <CardTitle className="text-brown-900 text-lg sm:text-xl lg:text-2xl">
           {formatLabel(path)}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-6 max-h-none">
+      <CardContent className="space-y-4 sm:space-y-6 max-h-none p-4 sm:p-6">
         {Object.entries(data).map(([key, value]) => (
           <DynamicFormField
             key={key}
