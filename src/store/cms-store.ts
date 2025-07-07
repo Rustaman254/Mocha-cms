@@ -185,6 +185,58 @@ const saveLatestContent = async (contentData: Record<string, any>, config: Cloud
   console.log('📄 Latest content updated and cache invalidated')
 }
 
+// Helper function to migrate projects to incremental naming
+const migrateProjectsToIncrementalNaming = (contentData: Record<string, any>): Record<string, any> => {
+  if (!contentData.projects || typeof contentData.projects !== 'object') {
+    return contentData
+  }
+
+  const projects = contentData.projects
+  const projectEntries = Object.entries(projects)
+  
+  // Check if projects already use incremental naming
+  const hasIncrementalNaming = projectEntries.every(([key]) => 
+    key.match(/^project-\d+$/)
+  )
+  
+  if (hasIncrementalNaming) {
+    // Already using incremental naming, just ensure IDs match keys
+    const updatedProjects: Record<string, any> = {}
+    projectEntries.forEach(([key, project]: [string, any]) => {
+      updatedProjects[key] = {
+        ...project,
+        id: key
+      }
+    })
+    
+    return {
+      ...contentData,
+      projects: updatedProjects
+    }
+  }
+
+  // Migrate to incremental naming
+  const migratedProjects: Record<string, any> = {}
+  projectEntries.forEach(([_, project]: [string, any], index: number) => {
+    const newKey = `project-${index + 1}`
+    const newId = `project-${index + 1}`
+    migratedProjects[newKey] = {
+      ...project,
+      id: newId
+    }
+  })
+
+  console.log('🔄 Migrated projects to incremental naming:', {
+    from: Object.keys(projects),
+    to: Object.keys(migratedProjects)
+  })
+
+  return {
+    ...contentData,
+    projects: migratedProjects
+  }
+}
+
 export const useCMSStore = create<CMSState>((set, get) => ({
   contentData: {},
   currentSection: null,
@@ -194,7 +246,11 @@ export const useCMSStore = create<CMSState>((set, get) => ({
   versions: loadVersionHistory(),
   currentVersion: '1.0.0',
   actions: {
-    setContentData: (data) => set({ contentData: data }),
+    setContentData: (data) => {
+      // Apply project migration when setting content data
+      const migratedData = migrateProjectsToIncrementalNaming(data)
+      set({ contentData: migratedData })
+    },
     
     setCurrentSection: (section) => set({ currentSection: section }),
     
@@ -318,8 +374,12 @@ export const useCMSStore = create<CMSState>((set, get) => ({
         }
         
         const data = await response.json()
+        
+        // Apply project migration when loading from Cloudinary
+        const migratedData = migrateProjectsToIncrementalNaming(data)
+        
         set({ 
-          contentData: data,
+          contentData: migratedData,
           currentVersion: version.version,
           isLoading: false
         })

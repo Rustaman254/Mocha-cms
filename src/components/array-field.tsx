@@ -2,6 +2,7 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DynamicFormField } from './dynamic-form-field'
+import { ImageUpload } from './image-upload'
 import { Plus, Trash2, GripVertical } from 'lucide-react'
 
 interface ArrayFieldProps {
@@ -17,11 +18,24 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
   path,
   onShowToast
 }) => {
+  // Check if this is an array of images
+  const isImageArray = () => {
+    const pathParts = path.split('.')
+    const fieldName = pathParts[pathParts.length - 1]
+    return fieldName.toLowerCase().includes('image') || 
+           (Array.isArray(value) && value.some(item => 
+             typeof item === 'string' && /\.(jpe?g|png|gif|webp)$/i.test(item)
+           ))
+  }
+
   const addItem = () => {
     const firstItem = value[0]
     let newItem: any
     
-    if (typeof firstItem === 'object' && firstItem !== null) {
+    if (isImageArray()) {
+      // For image arrays, add an empty string that will be handled by ImageUpload
+      newItem = ''
+    } else if (typeof firstItem === 'object' && firstItem !== null) {
       // Deep clone the first item and reset values
       newItem = JSON.parse(JSON.stringify(firstItem, (_, v) => {
         if (typeof v === 'boolean') return false
@@ -41,6 +55,12 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
     onChange(newValue)
   }
 
+  const updateItem = (index: number, newValue: any) => {
+    const updatedArray = [...value]
+    updatedArray[index] = newValue
+    onChange(updatedArray)
+  }
+
   const formatLabel = (str: string) => {
     if (!str) return ''
     return str
@@ -55,6 +75,8 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
     const singularName = fieldName.endsWith('s') ? fieldName.slice(0, -1) : fieldName
     return `${formatLabel(singularName)} ${index + 1}`
   }
+
+  const isImageArrayType = isImageArray()
 
   return (
     <div className="space-y-3 sm:space-y-4">
@@ -93,7 +115,13 @@ export const ArrayField: React.FC<ArrayFieldProps> = ({
               </div>
             </CardHeader>
             <CardContent className="pt-0 p-3 sm:p-6 sm:pt-0">
-              {typeof item === 'object' && item !== null ? (
+              {isImageArrayType && typeof item === 'string' ? (
+                <ImageUpload
+                  value={item}
+                  onChange={(newValue) => updateItem(index, newValue)}
+                  onShowToast={onShowToast}
+                />
+              ) : typeof item === 'object' && item !== null ? (
                 <div className="space-y-3 sm:space-y-4">
                   {Object.entries(item).map(([key, val]) => (
                     <DynamicFormField

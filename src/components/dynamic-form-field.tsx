@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch'
 
 import { useActions } from '@/store/cms-store'
 import { ImageUpload } from './image-upload'
+import { VideoUpload } from './video-upload'
 import { ArrayField } from './array-field'
 import { ObjectField } from './object-field'
 
@@ -40,12 +41,43 @@ export const DynamicFormField: React.FC<DynamicFormFieldProps> = ({
     return /\.(jpe?g|png|gif|webp)$/i.test(val)
   }
 
+  const isVideoUrl = (key: string, val: any) => {
+    if (typeof val !== 'string') return false
+    const videoKeys = ['video', 'backgroundVideo', 'heroVideo', 'promotional']
+    if (videoKeys.some(vidKey => key.toLowerCase().includes(vidKey))) return true
+    return /\.(mp4|webm|ogg|avi|mov|wmv|flv|mkv)$/i.test(val)
+  }
+
   const handleChange = (newValue: any) => {
     updateContentValue(path, newValue)
   }
 
   const renderField = () => {
+    // Skip button type, color, and action fields as they are fixed - don't render them at all
+    if (fieldKey === 'type' || fieldKey === 'buttonType' || fieldKey === 'buttonColor' || fieldKey === 'color' || fieldKey === 'action') {
+      // Check if this is likely a button-related field by examining the path and value
+      const isButtonRelated = path.toLowerCase().includes('button') || 
+                              path.toLowerCase().includes('btn') ||
+                              (typeof value === 'string' && (value === 'primary' || value === 'secondary')) ||
+                              (path.toLowerCase().includes('cta') && fieldKey === 'type') || // Call-to-action buttons
+                              (fieldKey === 'action' && typeof value === 'string' && (value.includes('scroll') || value === 'external')) // Button actions
+      
+      if (isButtonRelated) {
+        return null // Don't render anything for button-related fields
+      }
+    }
+
     // Handle different field types
+    if (isVideoUrl(fieldKey, value)) {
+      return (
+        <VideoUpload
+          value={value}
+          onChange={handleChange}
+          onShowToast={onShowToast}
+        />
+      )
+    }
+
     if (isImageUrl(fieldKey, value)) {
       return (
         <ImageUpload
@@ -136,12 +168,19 @@ export const DynamicFormField: React.FC<DynamicFormFieldProps> = ({
     )
   }
 
+  const fieldContent = renderField()
+  
+  // Don't render the entire field container if content is null
+  if (fieldContent === null) {
+    return null
+  }
+
   return (
     <div className="space-y-2">
       <Label htmlFor={path} className="text-sm sm:text-base font-semibold text-brown-900 break-words">
         {formatLabel(fieldKey)}
       </Label>
-      {renderField()}
+      {fieldContent}
     </div>
   )
 } 

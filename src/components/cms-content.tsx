@@ -1,6 +1,8 @@
 import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DynamicFormField } from './dynamic-form-field'
+import { HeroSection } from './hero-section'
+import { ProjectsField } from './projects-field'
 
 interface CMSContentProps {
   data: any
@@ -35,6 +37,47 @@ export const CMSContent: React.FC<CMSContentProps> = ({
           </p>
         </CardContent>
       </Card>
+    )
+  }
+
+  // Use specialized Hero Section component for hero editing
+  if (path === 'hero') {
+    return (
+      <div className="w-full max-w-none lg:max-w-6xl mx-auto">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-brown-900 mb-2">
+            {formatLabel(path)}
+          </h2>
+          <p className="text-brown-600">
+            Customize your hero section with background media, content, and call-to-action buttons.
+          </p>
+        </div>
+        <HeroSection
+          heroData={data}
+          onShowToast={onShowToast}
+        />
+      </div>
+    )
+  }
+
+  // Use specialized Projects Field component for projects editing
+  if (path === 'projects') {
+    return (
+      <div className="w-full max-w-none lg:max-w-6xl mx-auto">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-brown-900 mb-2">
+            {formatLabel(path)}
+          </h2>
+          <p className="text-brown-600">
+            Manage your coffee plantation investment projects. Add, edit, or remove projects as needed.
+          </p>
+        </div>
+        <ProjectsField
+          value={data}
+          path={path}
+          onShowToast={onShowToast}
+        />
+      </div>
     )
   }
 
