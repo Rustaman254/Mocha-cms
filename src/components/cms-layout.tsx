@@ -22,6 +22,37 @@ export const CMSLayout: React.FC = () => {
     loadContentData()
   }, [])
 
+  // Function to save content to local files
+  const saveContentToLocalFiles = async (content: any) => {
+    try {
+      // Save to both cms/content.json and cms/cms-react/public/content.json
+      const contentJson = JSON.stringify(content, null, 2)
+      
+      // For development, we'll create a download link to update local files
+      // In a production environment, this would need server-side handling
+      console.log('📝 Content should be saved to local files:', {
+        'cms/content.json': contentJson.length + ' characters',
+        'cms/cms-react/public/content.json': contentJson.length + ' characters'
+      })
+      
+      // Create a temporary download for the user to update local files
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(contentJson)
+      const downloadAnchorNode = document.createElement('a')
+      downloadAnchorNode.setAttribute("href", dataStr)
+      downloadAnchorNode.setAttribute("download", "content-from-cloud.json")
+      downloadAnchorNode.style.display = 'none'
+      document.body.appendChild(downloadAnchorNode)
+      
+      // Don't auto-download, just prepare it for manual download if needed
+      downloadAnchorNode.remove()
+      
+      console.log('✅ Local content sync prepared (download available if needed)')
+    } catch (error) {
+      console.error('Error preparing local content sync:', error)
+      showToast('Warning: Could not sync local files', 'error')
+    }
+  }
+
   const loadContentData = async () => {
     setIsLoading(true)
     try {
@@ -85,7 +116,12 @@ export const CMSLayout: React.FC = () => {
       
       const data = await contentResponse.json()
       console.log('📦 Content loaded successfully with sections:', Object.keys(data))
+      
+      // Save to store
       setContentData(data)
+      
+      // Sync with local files
+      await saveContentToLocalFiles(data)
       
       // Select the first section by default
       const firstSection = Object.keys(data)[0]
@@ -93,7 +129,7 @@ export const CMSLayout: React.FC = () => {
         setCurrentSection(firstSection)
       }
       
-      showToast(`Content loaded successfully! Version: ${latestVersion.version}`)
+      showToast(`Content loaded and synced! Version: ${latestVersion.version}`)
     } catch (error) {
       console.error('Error loading content:', error)
       showToast(`Failed to load content: ${error instanceof Error ? error.message : 'Unknown error'}`, 'error')

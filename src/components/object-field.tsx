@@ -13,7 +13,7 @@ interface ObjectFieldProps {
 
 export const ObjectField: React.FC<ObjectFieldProps> = ({
   value,
-  onChange: _,
+  onChange,
   path,
   onShowToast
 }) => {
@@ -27,7 +27,13 @@ export const ObjectField: React.FC<ObjectFieldProps> = ({
       .replace(/^./, (char) => char.toUpperCase())
   }
 
-
+  const handleFieldChange = (fieldKey: string, newValue: any) => {
+    const updatedValue = {
+      ...value,
+      [fieldKey]: newValue
+    }
+    onChange(updatedValue)
+  }
 
   const getObjectTitle = () => {
     const pathParts = path.split('.')
@@ -70,6 +76,7 @@ export const ObjectField: React.FC<ObjectFieldProps> = ({
                 value={val}
                 path={`${path}.${key}`}
                 onShowToast={onShowToast}
+                onChange={(newValue) => handleFieldChange(key, newValue)}
               />
             ))}
           </div>

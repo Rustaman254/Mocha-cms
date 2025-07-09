@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ObjectField } from './object-field'
 import { Plus, Trash2, GripVertical } from 'lucide-react'
-import { useActions } from '@/store/cms-store'
+import { useActions, useCMSStore } from '@/store/cms-store'
 
 interface ProjectsFieldProps {
   value: Record<string, any>
@@ -17,7 +17,22 @@ export const ProjectsField: React.FC<ProjectsFieldProps> = ({
   onShowToast
 }) => {
   const { updateContentValue } = useActions()
+  const { contentData } = useCMSStore() // Get current store state
   const [expandedProjects, setExpandedProjects] = useState<string[]>([])
+
+  // Helper function to get current projects from store
+  const getCurrentProjects = () => {
+    const pathParts = path.split('.')
+    let current = contentData
+    for (const part of pathParts) {
+      if (current && typeof current === 'object') {
+        current = current[part]
+      } else {
+        return {}
+      }
+    }
+    return current || {}
+  }
 
   // Generate incremental project keys based on current count
   const generateProjectKey = (projects: Record<string, any>) => {
@@ -50,7 +65,7 @@ export const ProjectsField: React.FC<ProjectsFieldProps> = ({
 
   const addProject = () => {
     try {
-      const currentProjects = value || {}
+      const currentProjects = getCurrentProjects()
       const newProjectKey = generateProjectKey(currentProjects)
       const newProjectId = generateProjectId(currentProjects)
       
@@ -123,7 +138,7 @@ export const ProjectsField: React.FC<ProjectsFieldProps> = ({
 
   const removeProject = (projectKey: string) => {
     try {
-      const currentProjects = value || {}
+      const currentProjects = getCurrentProjects()
       const updatedProjects = { ...currentProjects }
       delete updatedProjects[projectKey]
 
@@ -221,8 +236,10 @@ export const ProjectsField: React.FC<ProjectsFieldProps> = ({
                   <ObjectField
                     value={project}
                     onChange={(newValue) => {
+                      // Get current projects from store to avoid stale closure
+                      const currentProjects = getCurrentProjects()
                       const updatedProjects = {
-                        ...value,
+                        ...currentProjects,
                         [projectKey]: {
                           ...newValue,
                           id: projectKey // Ensure ID matches the key

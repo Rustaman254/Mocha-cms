@@ -16,13 +16,15 @@ interface DynamicFormFieldProps {
   value: any
   path: string
   onShowToast: (message: string, type?: 'success' | 'error') => void
+  onChange?: (newValue: any) => void
 }
 
 export const DynamicFormField: React.FC<DynamicFormFieldProps> = ({
   fieldKey,
   value,
   path,
-  onShowToast
+  onShowToast,
+  onChange
 }) => {
   const { updateContentValue } = useActions()
 
@@ -49,7 +51,11 @@ export const DynamicFormField: React.FC<DynamicFormFieldProps> = ({
   }
 
   const handleChange = (newValue: any) => {
-    updateContentValue(path, newValue)
+    if (onChange) {
+      onChange(newValue)
+    } else {
+      updateContentValue(path, newValue)
+    }
   }
 
   const renderField = () => {
