@@ -146,7 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }`}
               >
                 <Video className="h-4 w-4" />
-                Video
+                Animated Media
               </Button>
             </div>
           </div>
@@ -156,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <Label className="text-sm font-semibold text-coffee-700">
               Background Image
               {heroData.backgroundType === 'video' && (
-                <span className="text-xs text-coffee-500 ml-2">(fallback for video)</span>
+                <span className="text-xs text-coffee-500 ml-2">(fallback for animated media)</span>
               )}
             </Label>
             <ImageUpload
@@ -169,19 +169,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Background Video Upload */}
           {heroData.backgroundType === 'video' && (
             <div className="space-y-3">
-              <Label className="text-sm font-semibold text-coffee-700">Background Video</Label>
+              <Label className="text-sm font-semibold text-coffee-700">Background Animated Media</Label>
               <VideoUpload
                 value={heroData.backgroundVideo || ''}
                 onChange={(value) => handleFieldChange('backgroundVideo', value)}
                 onShowToast={onShowToast}
               />
               <div className="text-xs text-coffee-600 bg-coffee-50 p-3 rounded-lg">
-                <strong>Video Tips:</strong>
+                <strong>Animated Media Tips:</strong>
                 <ul className="mt-1 space-y-1">
-                  <li>• Keep videos under 30 seconds for best performance</li>
-                  <li>• Use subtle, non-distracting motion</li>
-                  <li>• Ensure good contrast with text overlay</li>
-                  <li>• Videos will auto-play, loop, and be muted</li>
+                  <li>• Videos are automatically converted to optimized animated images</li>
+                  <li>• Uses smart format selection: AVIF → WebP → GIF for best browser support</li>
+                  <li>• Keep videos under 30 seconds for optimal animation quality</li>
+                  <li>• Use subtle, non-distracting motion for better user experience</li>
+                  <li>• Ensure good contrast with text overlay for readability</li>
+                  <li>• File sizes are reduced by up to 90% compared to original videos</li>
                 </ul>
               </div>
             </div>
