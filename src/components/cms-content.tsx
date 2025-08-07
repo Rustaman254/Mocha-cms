@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DynamicFormField } from './dynamic-form-field'
 import { HeroSection } from './hero-section'
 import { ProjectsField } from './projects-field'
+import { BlogField } from './blog-field'
 
 interface CMSContentProps {
   data: any
@@ -74,6 +75,27 @@ export const CMSContent: React.FC<CMSContentProps> = ({
         </div>
         <ProjectsField
           value={data}
+          path={path}
+          onShowToast={onShowToast}
+        />
+      </div>
+    )
+  }
+
+  // Use specialized Blog Field component for blog editing
+  if (path === 'blog') {
+    return (
+      <div className="w-full max-w-none lg:max-w-6xl mx-auto">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-brown-900 mb-2">
+            {formatLabel(path)}
+          </h2>
+          <p className="text-brown-600">
+            Manage your blog posts. Add, edit, or remove blog posts as needed.
+          </p>
+        </div>
+        <BlogField
+          value={data.posts || []}
           path={path}
           onShowToast={onShowToast}
         />
