@@ -137,4 +137,4 @@ For issues related to:
 
 ---
 
-Built with ❤️ for the Mocha project
+Built with ❤️ for the Mocha project!
